@@ -7,7 +7,8 @@ Scratch3.0生成的.SB3文件，是一个PK压缩文件，里面应包含：
 
 其中，project.json，保存了整个项目的所有数据信息。
 
-targets中保存了背景和角色，以isStage标记。一个项目里，只能有一个舞台。
+targets中保存了背景和角色。
+一个项目里，只能有一个舞台。
 默认，targets[0]为舞台，角色数据从targets[1]开始。
 
 <pre><code>{
@@ -15,7 +16,8 @@ targets中保存了背景和角色，以isStage标记。一个项目里，只能
 		"isStage": true,
 		"name": "Stage",
 		"variables": {
-			"`jEk@4|i[#Fk?(8x)AV.-my variable": ["我的变量", 0]
+			"`jEk@4|i[#Fk?(8x)AV.-my variable": ["我的变量", 0],
+			"}OD(l{wNxfHl+{tLrFNy": ["适用于所有角色", "0"]
 		},
 		"lists": {},
 		"broadcasts": {},
@@ -47,30 +49,75 @@ targets中保存了背景和角色，以isStage标记。一个项目里，只能
 		"textToSpeechLanguage": null
 	}, {
 		"isStage": false,
-		"name": "Car",
-		"variables": {},
+		"name": "角色1",
+		"variables": {
+			"HIkFQY_=MG#yJc_?DNdX": ["仅适用于当前角色", "0"]
+		},
 		"lists": {},
 		"broadcasts": {},
 		"blocks": {
-			"L}D^uAGVIT6bC7mWXMqE": {
-				"opcode": "motion_movesteps",
-				"next": "Yx/Rki=g,n~OWn6BcOZb",
+			"dS0.(F{dA)}@oe1Yi/TC": {
+				"opcode": "event_whenflagclicked",
+				"next": "Ht2w%1y}fmm@.k-M$X=-",
 				"parent": null,
-				"inputs": {
-					"STEPS": [1, [4, "10"]]
-				},
+				"inputs": {},
 				"fields": {},
 				"shadow": false,
 				"topLevel": true,
-				"x": 90,
-				"y": 117
+				"x": 93,
+				"y": 96
 			},
-			"Yx/Rki=g,n~OWn6BcOZb": {
-				"opcode": "motion_ifonedgebounce",
-				"next": null,
-				"parent": "L}D^uAGVIT6bC7mWXMqE",
-				"inputs": {},
+			".csT|[YQBPdG5/hitM1@": {
+				"opcode": "looks_sayforsecs",
+				"next": "RZIAxJFg6Tqm-Yn1]Vcr",
+				"parent": "Ht2w%1y}fmm@.k-M$X=-",
+				"inputs": {
+					"MESSAGE": [3, [12, "仅适用于当前角色", "HIkFQY_=MG#yJc_?DNdX"],
+						[10, "你好！"]
+					],
+					"SECS": [1, [4, "2"]]
+				},
 				"fields": {},
+				"shadow": false,
+				"topLevel": false
+			},
+			"X;:A_K!U+gvJg+#aa8Rm": {
+				"opcode": "looks_sayforsecs",
+				"next": null,
+				"parent": "RZIAxJFg6Tqm-Yn1]Vcr",
+				"inputs": {
+					"MESSAGE": [3, [12, "适用于所有角色", "}OD(l{wNxfHl+{tLrFNy"],
+						[10, "你好！"]
+					],
+					"SECS": [1, [4, "2"]]
+				},
+				"fields": {},
+				"shadow": false,
+				"topLevel": false
+			},
+			"Ht2w%1y}fmm@.k-M$X=-": {
+				"opcode": "data_setvariableto",
+				"next": ".csT|[YQBPdG5/hitM1@",
+				"parent": "dS0.(F{dA)}@oe1Yi/TC",
+				"inputs": {
+					"VALUE": [1, [10, "0"]]
+				},
+				"fields": {
+					"VARIABLE": ["仅适用于当前角色", "HIkFQY_=MG#yJc_?DNdX"]
+				},
+				"shadow": false,
+				"topLevel": false
+			},
+			"RZIAxJFg6Tqm-Yn1]Vcr": {
+				"opcode": "data_setvariableto",
+				"next": "X;:A_K!U+gvJg+#aa8Rm",
+				"parent": ".csT|[YQBPdG5/hitM1@",
+				"inputs": {
+					"VALUE": [1, [10, "0"]]
+				},
+				"fields": {
+					"VARIABLE": ["适用于所有角色", "}OD(l{wNxfHl+{tLrFNy"]
+				},
 				"shadow": false,
 				"topLevel": false
 			}
@@ -94,7 +141,15 @@ targets中保存了背景和角色，以isStage标记。一个项目里，只能
 			"rotationCenterX": 46,
 			"rotationCenterY": 53
 		}],
-		"sounds": [],
+		"sounds": [{
+			"assetId": "83c36d806dc92327b9e7049a565c6bff",
+			"name": "喵",
+			"dataFormat": "wav",
+			"format": "",
+			"rate": 48000,
+			"sampleCount": 40681,
+			"md5ext": "83c36d806dc92327b9e7049a565c6bff.wav"
+		}],
 		"volume": 100,
 		"layerOrder": 1,
 		"visible": true,
@@ -105,11 +160,45 @@ targets中保存了背景和角色，以isStage标记。一个项目里，只能
 		"draggable": false,
 		"rotationStyle": "all around"
 	}],
-	"monitors": [],
+	"monitors": [{
+		"id": "}OD(l{wNxfHl+{tLrFNy",
+		"mode": "default",
+		"opcode": "data_variable",
+		"params": {
+			"VARIABLE": "适用于所有角色"
+		},
+		"spriteName": null,
+		"value": "0",
+		"width": 0,
+		"height": 0,
+		"x": 5,
+		"y": 5,
+		"visible": true,
+		"sliderMin": 0,
+		"sliderMax": 100,
+		"isDiscrete": true
+	}, {
+		"id": "HIkFQY_=MG#yJc_?DNdX",
+		"mode": "default",
+		"opcode": "data_variable",
+		"params": {
+			"VARIABLE": "仅适用于当前角色"
+		},
+		"spriteName": "角色1",
+		"value": "0",
+		"width": 0,
+		"height": 0,
+		"x": 5,
+		"y": 34,
+		"visible": true,
+		"sliderMin": 0,
+		"sliderMax": 100,
+		"isDiscrete": true
+	}],
 	"extensions": [],
 	"meta": {
 		"semver": "3.0.0",
 		"vm": "0.2.0-prerelease.20210120142104",
-		"agent": "Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/95.0.4638.69 Safari/537.36"
+		"agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.71 Safari/537.36"
 	}
 }</code></pre>
