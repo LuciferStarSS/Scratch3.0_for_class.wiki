@@ -10,7 +10,7 @@ Scratch3.0生成的.SB3文件，是一个PK压缩文件，里面应包含：
 targets中保存了背景和角色，以isStage标记。一个项目里，只能有一个舞台。
 默认，targets[0]为舞台，角色数据从targets[1]开始。
 
-`{
+{
 	"targets": [{
 		"isStage": true,
 		"name": "Stage",
@@ -112,4 +112,4 @@ targets中保存了背景和角色，以isStage标记。一个项目里，只能
 		"vm": "0.2.0-prerelease.20210120142104",
 		"agent": "Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/95.0.4638.69 Safari/537.36"
 	}
-}`
+}
