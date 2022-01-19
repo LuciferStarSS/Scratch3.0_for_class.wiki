@@ -3,3 +3,5 @@
 [从外部操纵Scratch3.0](https://github.com/LuciferStarSS/Scratch3.0_for_class/wiki/%E4%BB%8E%E5%A4%96%E9%83%A8%E6%93%8D%E7%BA%B5Scratch3.0)
 
 [自动备份的实现](https://github.com/LuciferStarSS/Scratch3.0_for_class/wiki/%E8%87%AA%E5%8A%A8%E5%A4%87%E4%BB%BD%E7%9A%84%E5%AE%9E%E7%8E%B0)
+
+已在./wiki_resource中上传4个演示视频。
