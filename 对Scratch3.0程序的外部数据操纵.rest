@@ -2,8 +2,11 @@
 
 由于Scratch3.0本身体量十分庞大，且数据是通过webpack打包的，修改起来很不方便，所以我秉着“能不修改就不修改，能不添加就不添加”的原则，只是简单地开了几个窗口，并添加了少量的代码，一心只求能用就好。
 
-获取VMManager：
-scratch:///./~/scratch-gui/dist/scratch-gui.js?
+
+1.获取VMManager：
+
+Scratch3.0打开后，会使用loadProject打开默认项目，所以可以从这个地方把VMManager导出来。
+文件路径：scratch:///./~/scratch-gui/dist/scratch-gui.js?
 <pre><code>      key: "loadProject",
       value: function loadProject() {
         var _this2 = this;
@@ -12,6 +15,23 @@ scratch:///./~/scratch-gui/dist/scratch-gui.js?
 
         return this.props.vm.loadProject(this.props.projectData).then(function ()
 
+2.控制VMManager，实现对数据的操纵
 
-原理：
-Scratch3.0打开后，会使用loadProject打开默认项目，所以可以从这个地方把VMManager导出来。
+   设置当前用户的名字：    oGUI.props.vm.runtime.ioDevices.userData._username=strCurrentUser;
+
+   将当前项目保存到服务器：oGUI.props.vm.saveonlineProject(true);
+
+   获取当前项目的project.json：oGUI.props.vm.toJSON();
+
+   获取第i个角色的造型，其中0为舞台背景：oGUI.props.vm.runtime.targets[i].getCostumes();
+
+   自定义空项目（没有角色，没有声音，只有一个空白背景。）:
+    oGUI.props.vm.loadProject({"targets":[{"isStage":true,"name":"Stage","variables":{},"lists":{},"broadcasts":{},"blocks":{},"comments":{},"currentCostume":0,"costumes":[{"assetId":"cd21514d0531fdffb22204e0ec5ed84a","name":"背景1","md5ext":"cd21514d0531fdffb22204e0ec5ed84a.svg","dataFormat":"svg","rotationCenterX":240,"rotationCenterY":180}],"sounds":[],"volume":100,"layerOrder":0,"tempo":60,"videoTransparency":50,"videoState":"on","textToSpeechLanguage":null}],"monitors":[],"extensions":[],"meta":{"semver":"3.0.0","vm":"0.2.0-prerelease.20210120142104","agent":"Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.190 Safari/537.36"}});
+
+   加载默认项目：oGUI.loadProject("0");
+
+   通过URL打开文件：oGUI.props.vm.downloadProjectId(data);
+
+   获取舞台快照：oGUI.props.vm.renderer.requestSnapshot();
+
+   实际运用，可参考./editor/js/control.js
