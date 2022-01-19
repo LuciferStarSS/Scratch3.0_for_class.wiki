@@ -34,4 +34,4 @@ Scratch3.0打开后，会使用loadProject打开默认项目，所以可以从�
 
    获取舞台快照：oGUI.props.vm.renderer.requestSnapshot();
 
-   实际运用，可参考./editor/js/control.js
+实际运用，可参考./editor/js/control.js
