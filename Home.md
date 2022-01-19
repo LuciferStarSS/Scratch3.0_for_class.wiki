@@ -1,1 +1,5 @@
-Welcome to the Scratch3.0_for_class wiki!
+[关于Scratch3.0生成的.SB3文件](https://github.com/LuciferStarSS/Scratch3.0_for_class/wiki/%E5%85%B3%E4%BA%8EScratch3.0%E7%94%9F%E6%88%90%E7%9A%84.SB3%E6%96%87%E4%BB%B6)
+
+[从外部操纵Scratch3.0](https://github.com/LuciferStarSS/Scratch3.0_for_class/wiki/%E4%BB%8E%E5%A4%96%E9%83%A8%E6%93%8D%E7%BA%B5Scratch3.0)
+
+[自动备份的实现](https://github.com/LuciferStarSS/Scratch3.0_for_class/wiki/%E8%87%AA%E5%8A%A8%E5%A4%87%E4%BB%BD%E7%9A%84%E5%AE%9E%E7%8E%B0)
