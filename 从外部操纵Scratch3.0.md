@@ -2,7 +2,6 @@
 
 由于Scratch3.0本身体量十分庞大，且数据是通过webpack打包的，修改起来很不方便，所以我秉着“能不修改就不修改，能不添加就不添加”的原则，只是简单地开了几个窗口，并添加了少量的代码，一心只求能用就好。
 
-
 <b>1.获取VMManager，实现对数据的控制</b>
 
 Scratch3.0打开后，会使用loadProject打开默认项目，所以可以从这个地方把VMManager导出来。
@@ -32,20 +31,18 @@ Scratch3.0打开后，会使用loadProject打开默认项目，所以可以从�
       var zip = new JSZip(); // Put everything in a zip file
       zip.file('project.json', projectJson);
       this._addFileDescsToZip(soundDescs.concat(costumeDescs), zip);
-	 
  	  zip.generateAsync({type:"Blob",compression: "DEFLATE"}).then(function(content) {
 		var file = new File([content],'SCRATCH.zip',{type: "zip"});
 		var formData = new FormData();
 		formData.append("SBFILE",file);
-		
-		 $.ajax({
+		$.ajax({
 			url:bAutoSave==true?'autosaveProject.php':'saveProject.php',
 			type:'POST',
 			data:formData,
 			processData:false,
 			contentType:false,
 			success:function (data) {
-              saveStatus(data);
+                            saveStatus(data);
 			}
 		 });
       });
@@ -90,7 +87,7 @@ Preview（变量名为oVIEW）从scratch:///./src/views/preview/project-view.jsx
           var _this = _possibleConstructorReturn(this, (Preview.__proto__ || Object.getPrototypeOf(Preview)).call(this, props));
 </code></pre>
 
-    切换到编辑模式oVIEW.props.setFullScreen(false);	//true为播放模式
+切换到编辑模式oVIEW.props.setFullScreen(false);	//true为播放模式
 
-    实际实现请参考./editor/js/control.js中的function setMode()的定义。
+实际实现请参考./editor/js/control.js中的function setMode()的定义。
 
