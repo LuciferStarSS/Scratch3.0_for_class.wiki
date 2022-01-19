@@ -5,26 +5,25 @@ Scratch3.0生成的.SB3文件，是一个PK压缩文件，里面应包含：
 2. 图片资源(.png,.jpg,.svg)，或
 3. 声音资源(.wav)。
 
-其中，project.json，保存了整个项目的所有数据信息。
-
-targets中保存了背景和角色。
-一个项目里，只能有一个舞台。
-默认，targets[0]为舞台，角色数据从targets[1]开始。
+!https://github.com/LuciferStarSS/Scratch3.0_for_class/blob/main/wiki_resource/1.png!
+以上图为例，生成的.SB3文件中的project.json，保存了整个项目的所有数据信息。
 
 <pre><code>{
-	"targets": [{
-		"isStage": true,
-		"name": "Stage",
-		"variables": {
+	"targets": [{                  //这里保存了舞台和角色的所有信息，其中，targets[0]是舞台，从targets[1]开始，是角色
+		"isStage": true,       //true表示是舞台
+		"name": "Stage",       //舞台名称不可改，角色的可以。
+		"variables": {         //适用于所有角色的变量，保存在舞台中
 			"`jEk@4|i[#Fk?(8x)AV.-my variable": ["我的变量", 0],
-			"}OD(l{wNxfHl+{tLrFNy": ["适用于所有角色", "0"]
+			"}OD(l{wNxfHl+{tLrFNy": ["适用于所有角色", "1"]
 		},
-		"lists": {},
-		"broadcasts": {},
-		"blocks": {},
-		"comments": {},
-		"currentCostume": 0,
-		"costumes": [{
+		"lists": {},           //适用于所有角色的列表
+		"broadcasts": {        //广播消息
+			"+N|U+`^C=1i~rpj$=P`w": "消息1"
+		},
+		"blocks": {},          //舞台的脚本
+		"comments": {},        //注释信息
+		"currentCostume": 0,   //当前背景编号
+		"costumes": [{         //背景设置
 			"assetId": "cd21514d0531fdffb22204e0ec5ed84a",
 			"name": "背景1",
 			"md5ext": "cd21514d0531fdffb22204e0ec5ed84a.svg",
@@ -32,7 +31,7 @@ targets中保存了背景和角色。
 			"rotationCenterX": 240,
 			"rotationCenterY": 180
 		}],
-		"sounds": [{
+		"sounds": [{           //声音设置
 			"assetId": "83a9787d4cb6f3b7632b4ddfebf74367",
 			"name": "啵",
 			"dataFormat": "wav",
@@ -41,36 +40,100 @@ targets中保存了背景和角色。
 			"sampleCount": 1123,
 			"md5ext": "83a9787d4cb6f3b7632b4ddfebf74367.wav"
 		}],
-		"volume": 100,
-		"layerOrder": 0,
+		"volume": 100, 
+		"layerOrder": 0,       //0为最底层，也即舞台
 		"tempo": 60,
 		"videoTransparency": 50,
 		"videoState": "on",
 		"textToSpeechLanguage": null
 	}, {
-		"isStage": false,
-		"name": "角色1",
-		"variables": {
-			"HIkFQY_=MG#yJc_?DNdX": ["仅适用于当前角色", "0"]
+		"isStage": false,      //false表示是角色
+		"name": "角色1",       //此处数值可改
+		"variables": {         //仅适用于当前角色的变量
+			"HIkFQY_=MG#yJc_?DNdX": ["仅适用于当前角色", "2"]
 		},
-		"lists": {},
+		"lists": {},           //仅适用于当前角色的列表
 		"broadcasts": {},
-		"blocks": {
-			"dS0.(F{dA)}@oe1Yi/TC": {
+		"blocks": {            //角色的所有脚本
+			"dS0.(F{dA)}@oe1Yi/TC": {                        //当绿旗被点击
 				"opcode": "event_whenflagclicked",
-				"next": "Ht2w%1y}fmm@.k-M$X=-",
+				"next": "RZIAxJFg6Tqm-Yn1]Vcr",
 				"parent": null,
 				"inputs": {},
 				"fields": {},
 				"shadow": false,
 				"topLevel": true,
-				"x": 93,
-				"y": 96
+				"x": 47,
+				"y": 71
 			},
-			".csT|[YQBPdG5/hitM1@": {
+			"X;:A_K!U+gvJg+#aa8Rm": {                         //说“你好”2秒
 				"opcode": "looks_sayforsecs",
-				"next": "RZIAxJFg6Tqm-Yn1]Vcr",
-				"parent": "Ht2w%1y}fmm@.k-M$X=-",
+				"next": "1;;C.z#?tBFNl/)Vn_mJ",
+				"parent": "RZIAxJFg6Tqm-Yn1]Vcr",
+				"inputs": {
+					"MESSAGE": [3, [12, "适用于所有角色", "}OD(l{wNxfHl+{tLrFNy"],
+						[10, "你好！"]                                       //你好
+					],
+					"SECS": [1, [4, "2"]]                                        //两秒
+				},
+				"fields": {},
+				"shadow": false,
+				"topLevel": false
+			},
+			"RZIAxJFg6Tqm-Yn1]Vcr": {
+				"opcode": "data_setvariableto",            //将“变量”设为1
+				"next": "X;:A_K!U+gvJg+#aa8Rm",
+				"parent": "dS0.(F{dA)}@oe1Yi/TC",
+				"inputs": {
+					"VALUE": [1, [10, "1"]]
+				},
+				"fields": {
+					"VARIABLE": ["适用于所有角色", "}OD(l{wNxfHl+{tLrFNy"]
+				},
+				"shadow": false,
+				"topLevel": false
+			},
+			"z|M0!TXA@QiN_6~Ho,1l": {
+				"opcode": "event_whenbroadcastreceived",            //当接收到广播“消息1”
+				"next": "./k*iG@6/}GD*bI-MbE9",
+				"parent": null,
+				"inputs": {},
+				"fields": {
+					"BROADCAST_OPTION": ["消息1", "+N|U+`^C=1i~rpj$=P`w"]        //“消息1”
+				},
+				"shadow": false,
+				"topLevel": true,
+				"x": 43,
+				"y": 384
+			},
+			"1;;C.z#?tBFNl/)Vn_mJ": {
+				"opcode": "event_broadcast",                         //发送广播“消息1”
+				"next": null,
+				"parent": "X;:A_K!U+gvJg+#aa8Rm",
+				"inputs": {
+					"BROADCAST_INPUT": [1, [11, "消息1", "+N|U+`^C=1i~rpj$=P`w"]]
+				},
+				"fields": {},
+				"shadow": false,
+				"topLevel": false
+			},
+			"./k*iG@6/}GD*bI-MbE9": {
+				"opcode": "data_setvariableto",
+				"next": ":3`xj7l7TmJ`cg$~zI%6",
+				"parent": "z|M0!TXA@QiN_6~Ho,1l",
+				"inputs": {
+					"VALUE": [1, [10, "2"]]
+				},
+				"fields": {
+					"VARIABLE": ["仅适用于当前角色", "HIkFQY_=MG#yJc_?DNdX"]
+				},
+				"shadow": false,
+				"topLevel": false
+			},
+			":3`xj7l7TmJ`cg$~zI%6": {
+				"opcode": "looks_sayforsecs",
+				"next": null,
+				"parent": "./k*iG@6/}GD*bI-MbE9",
 				"inputs": {
 					"MESSAGE": [3, [12, "仅适用于当前角色", "HIkFQY_=MG#yJc_?DNdX"],
 						[10, "你好！"]
@@ -80,44 +143,91 @@ targets中保存了背景和角色。
 				"fields": {},
 				"shadow": false,
 				"topLevel": false
+			}
+		},
+		"comments": {},
+		"currentCostume": 0,
+		"costumes": [{                      //角色造型
+			"assetId": "bcf454acf82e4504149f7ffe07081dbc",
+			"name": "造型1",
+			"bitmapResolution": 1,
+			"md5ext": "bcf454acf82e4504149f7ffe07081dbc.svg",
+			"dataFormat": "svg",
+			"rotationCenterX": 48,
+			"rotationCenterY": 50
+		}, {
+			"assetId": "0fb9be3e8397c983338cb71dc84d0b25",
+			"name": "造型2",
+			"bitmapResolution": 1,
+			"md5ext": "0fb9be3e8397c983338cb71dc84d0b25.svg",
+			"dataFormat": "svg",
+			"rotationCenterX": 46,
+			"rotationCenterY": 53
+		}],
+		"sounds": [{                           //角色声音
+			"assetId": "83c36d806dc92327b9e7049a565c6bff",
+			"name": "喵",
+			"dataFormat": "wav",
+			"format": "",
+			"rate": 48000,
+			"sampleCount": 40681,
+			"md5ext": "83c36d806dc92327b9e7049a565c6bff.wav"
+		}],
+		"volume": 100,
+		"layerOrder": 2,
+		"visible": true,
+		"x": 0,
+		"y": 0,
+		"size": 100,
+		"direction": 90,
+		"draggable": false,
+		"rotationStyle": "all around"
+	}, {
+		"isStage": false,                     //第二个角色
+		"name": "角色2",
+		"variables": {
+			"Y%znT8{AW8XxQ{LpZ@uD": ["仅适用于当前角色", "2"]
+		},
+		"lists": {},
+		"broadcasts": {},
+		"blocks": {
+			"%s])*KD(d|M7t0X}i7j8": {
+				"opcode": "event_whenbroadcastreceived",
+				"next": "?5TC9lg~YpvmiL5Wh:8h",
+				"parent": null,
+				"inputs": {},
+				"fields": {
+					"BROADCAST_OPTION": ["消息1", "+N|U+`^C=1i~rpj$=P`w"]
+				},
+				"shadow": false,
+				"topLevel": true,
+				"x": 43,
+				"y": 104
 			},
-			"X;:A_K!U+gvJg+#aa8Rm": {
+			"?5TC9lg~YpvmiL5Wh:8h": {
+				"opcode": "data_setvariableto",
+				"next": "j8MMJeWuD^3r|`Of{,aj",
+				"parent": "%s])*KD(d|M7t0X}i7j8",
+				"inputs": {
+					"VALUE": [1, [10, "2"]]
+				},
+				"fields": {
+					"VARIABLE": ["仅适用于当前角色", "Y%znT8{AW8XxQ{LpZ@uD"]
+				},
+				"shadow": false,
+				"topLevel": false
+			},
+			"j8MMJeWuD^3r|`Of{,aj": {
 				"opcode": "looks_sayforsecs",
 				"next": null,
-				"parent": "RZIAxJFg6Tqm-Yn1]Vcr",
+				"parent": "?5TC9lg~YpvmiL5Wh:8h",
 				"inputs": {
-					"MESSAGE": [3, [12, "适用于所有角色", "}OD(l{wNxfHl+{tLrFNy"],
+					"MESSAGE": [3, [12, "仅适用于当前角色", "Y%znT8{AW8XxQ{LpZ@uD"],
 						[10, "你好！"]
 					],
 					"SECS": [1, [4, "2"]]
 				},
 				"fields": {},
-				"shadow": false,
-				"topLevel": false
-			},
-			"Ht2w%1y}fmm@.k-M$X=-": {
-				"opcode": "data_setvariableto",
-				"next": ".csT|[YQBPdG5/hitM1@",
-				"parent": "dS0.(F{dA)}@oe1Yi/TC",
-				"inputs": {
-					"VALUE": [1, [10, "0"]]
-				},
-				"fields": {
-					"VARIABLE": ["仅适用于当前角色", "HIkFQY_=MG#yJc_?DNdX"]
-				},
-				"shadow": false,
-				"topLevel": false
-			},
-			"RZIAxJFg6Tqm-Yn1]Vcr": {
-				"opcode": "data_setvariableto",
-				"next": "X;:A_K!U+gvJg+#aa8Rm",
-				"parent": ".csT|[YQBPdG5/hitM1@",
-				"inputs": {
-					"VALUE": [1, [10, "0"]]
-				},
-				"fields": {
-					"VARIABLE": ["适用于所有角色", "}OD(l{wNxfHl+{tLrFNy"]
-				},
 				"shadow": false,
 				"topLevel": false
 			}
@@ -153,14 +263,14 @@ targets中保存了背景和角色。
 		"volume": 100,
 		"layerOrder": 1,
 		"visible": true,
-		"x": 0,
-		"y": 0,
+		"x": 87.66398854542055,
+		"y": 61.09931112409215,
 		"size": 100,
 		"direction": 90,
 		"draggable": false,
 		"rotationStyle": "all around"
 	}],
-	"monitors": [{
+	"monitors": [{                                 //有角色有接收广播的操作
 		"id": "}OD(l{wNxfHl+{tLrFNy",
 		"mode": "default",
 		"opcode": "data_variable",
@@ -168,7 +278,7 @@ targets中保存了背景和角色。
 			"VARIABLE": "适用于所有角色"
 		},
 		"spriteName": null,
-		"value": "0",
+		"value": "1",
 		"width": 0,
 		"height": 0,
 		"x": 5,
@@ -185,7 +295,7 @@ targets中保存了背景和角色。
 			"VARIABLE": "仅适用于当前角色"
 		},
 		"spriteName": "角色1",
-		"value": "0",
+		"value": "2",
 		"width": 0,
 		"height": 0,
 		"x": 5,
@@ -202,3 +312,4 @@ targets中保存了背景和角色。
 		"agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.71 Safari/537.36"
 	}
 }</code></pre>
+
