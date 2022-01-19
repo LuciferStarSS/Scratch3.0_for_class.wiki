@@ -25,6 +25,10 @@ Scratch3.0打开后，会使用loadProject打开默认项目，所以可以从�
 
    获取第i个角色的造型，其中0为舞台背景：oGUI.props.vm.runtime.targets[i].getCostumes();
 
+   获取第i个角色的脚本，其中0为舞台：oGUI.props.vm.runtime.targets[1].blocks.getScripts();
+   注意，从这里获取的脚本数据是零散的，不能直接用来插入到其它角色中，最好的办法是从整个项目里获取。
+   请参考./editor/js/control.js中的function getSprites(ID)的定义。
+
    自定义空项目（没有角色，没有声音，只有一个空白背景。）:
     oGUI.props.vm.loadProject({"targets":[{"isStage":true,"name":"Stage","variables":{},"lists":{},"broadcasts":{},"blocks":{},"comments":{},"currentCostume":0,"costumes":[{"assetId":"cd21514d0531fdffb22204e0ec5ed84a","name":"背景1","md5ext":"cd21514d0531fdffb22204e0ec5ed84a.svg","dataFormat":"svg","rotationCenterX":240,"rotationCenterY":180}],"sounds":[],"volume":100,"layerOrder":0,"tempo":60,"videoTransparency":50,"videoState":"on","textToSpeechLanguage":null}],"monitors":[],"extensions":[],"meta":{"semver":"3.0.0","vm":"0.2.0-prerelease.20210120142104","agent":"Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.190 Safari/537.36"}});
 
