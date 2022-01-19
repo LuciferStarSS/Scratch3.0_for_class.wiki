@@ -1,0 +1,17 @@
+当前Scratch3.0，是从官方的Node.js版本的[scratch-www](https://github.com/LLK/scratch-www)里剥离出来的（可能存在违反授权的问题），同时，将一些不可访问的网站资源，改到了本地（图片和声音资源数据用了[scratch-asset-utils]( https://github.com/open-scratch/scratch-asset-utils)的程序）。
+
+由于Scratch3.0本身体量十分庞大，且数据是通过webpack打包的，修改起来很不方便，所以我秉着“能不修改就不修改，能不添加就不添加”的原则，只是简单地开了几个窗口，并添加了少量的代码，一心只求能用就好。
+
+获取VMManager：
+scratch:///./~/scratch-gui/dist/scratch-gui.js?
+<pre><code>      key: "loadProject",
+      value: function loadProject() {
+        var _this2 = this;
+
+        oGUI=this;                //添加一行，导出VMManager虚拟机管理器
+
+        return this.props.vm.loadProject(this.props.projectData).then(function ()
+
+
+原理：
+Scratch3.0打开后，会使用loadProject打开默认项目，所以可以从这个地方把VMManager导出来。
