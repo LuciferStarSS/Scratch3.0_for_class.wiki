@@ -4,7 +4,7 @@
 
 <b>1.获取VMManager，实现对数据的控制</b>
 
-Scratch3.0打开后，会使用loadProject打开默认项目，所以可以从这个地方把VMManager导出来。
+1.0 Scratch3.0打开后，会使用loadProject打开默认项目，所以可以从这个地方把VMManager导出来。
 
 文件路径：scratch:///./~/scratch-gui/dist/scratch-gui.js?
 <pre><code>
@@ -16,9 +16,9 @@ Scratch3.0打开后，会使用loadProject打开默认项目，所以可以从�
 </code></pre>
 在得到VMManager（变量名为oGUI）后，就可实现对数据的操纵
 
-   设置当前用户的名字：    oGUI.props.vm.runtime.ioDevices.userData._username=strCurrentUser;
+1.1 设置当前用户的名字：    oGUI.props.vm.runtime.ioDevices.userData._username=strCurrentUser;
 
-   将当前项目保存到服务器：oGUI.props.vm.saveonlineProject(true);
+1.2 将当前项目保存到服务器：oGUI.props.vm.saveonlineProject(true);
 
    这段代码是自己加的：scratch:///./~/scratch-gui/dist/scratch-gui.js?
 <pre><code>
@@ -48,28 +48,28 @@ Scratch3.0打开后，会使用loadProject打开默认项目，所以可以从�
       });
     }
 </code></pre>
-   获取当前项目的project.json：oGUI.props.vm.toJSON();
+1.3 获取当前项目的project.json：oGUI.props.vm.toJSON();
 
-   获取第i个角色的造型，其中0为舞台背景：oGUI.props.vm.runtime.targets[i].getCostumes();
+1.4 获取第i个角色的造型，其中0为舞台背景：oGUI.props.vm.runtime.targets[i].getCostumes();
 
-   获取第i个角色的脚本，其中0为舞台：oGUI.props.vm.runtime.targets[1].blocks.getScripts();
+1.5 获取第i个角色的脚本，其中0为舞台：oGUI.props.vm.runtime.targets[1].blocks.getScripts();
 
    注意，从这里获取的脚本数据是零散的，不能直接用来插入到其它角色中，最好的办法是从整个项目里获取。
 
    请参考./editor/js/control.js中的function getSprites(ID)的定义。
 
-   自定义空项目（没有角色，没有声音，只有一个空白背景。）:
+1.6 自定义空项目（没有角色，没有声音，只有一个空白背景。）:
 <pre><code>
     oGUI.props.vm.loadProject({"targets":[{"isStage":true,"name":"Stage","variables":{},"lists":{},"broadcasts":{},"blocks":{},"comments":{},"currentCostume":0,"costumes":[{"assetId":"cd21514d0531fdffb22204e0ec5ed84a","name":"背景1","md5ext":"cd21514d0531fdffb22204e0ec5ed84a.svg","dataFormat":"svg","rotationCenterX":240,"rotationCenterY":180}],"sounds":[],"volume":100,"layerOrder":0,"tempo":60,"videoTransparency":50,"videoState":"on","textToSpeechLanguage":null}],"monitors":[],"extensions":[],"meta":{"semver":"3.0.0","vm":"0.2.0-prerelease.20210120142104","agent":"Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.190 Safari/537.36"}});
 </code></pre>
 
-   加载默认项目：oGUI.loadProject("0");
+1.7 加载默认项目：oGUI.loadProject("0");
 
-   通过URL打开文件：oGUI.props.vm.downloadProjectId(data);
+1.8 通过URL打开文件：oGUI.props.vm.downloadProjectId(data);
 
-   获取舞台快照：oGUI.props.vm.renderer.requestSnapshot();
+1.9 获取舞台快照：oGUI.props.vm.renderer.requestSnapshot();
 
-   上课期间，学生可能会沉迷于素材库中的角色而无法自拔，所以需要对添加角色造型和舞台背景的这两个操作进行适当控制。
+1.10 上课期间，学生可能会沉迷于素材库中的角色而无法自拔，所以需要对添加角色造型和舞台背景的这两个操作进行适当控制。
 
    实际实现请参考./editor/js/control.js中的function setNewControl()的定义。
 
