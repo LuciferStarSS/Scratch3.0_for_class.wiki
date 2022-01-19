@@ -1,4 +1,4 @@
-关于Scratch3.0的数据
+关于Scratch3.0生成的.SB3文件
 
 Scratch3.0生成的.SB3文件，是一个PK压缩文件，里面应包含：
 1. project.json，
