@@ -3,11 +3,13 @@
 由于Scratch3.0本身体量十分庞大，且数据是通过webpack打包的，修改起来很不方便，所以我秉着“能不修改就不修改，能不添加就不添加”的原则，只是简单地开了几个窗口，并添加了少量的代码，一心只求能用就好。
 
 
-1.获取VMManager：
+1.获取VMManager，实现对数据的控制
 
 Scratch3.0打开后，会使用loadProject打开默认项目，所以可以从这个地方把VMManager导出来。
+
 文件路径：scratch:///./~/scratch-gui/dist/scratch-gui.js?
-<pre><code>      key: "loadProject",
+
+      key: "loadProject",
       value: function loadProject() {
         var _this2 = this;
 
@@ -15,7 +17,7 @@ Scratch3.0打开后，会使用loadProject打开默认项目，所以可以从�
 
         return this.props.vm.loadProject(this.props.projectData).then(function ()
 
-2.控制VMManager，实现对数据的操纵
+在得到VMManager（变量名为oGUI）后，就可实现对数据的操纵
 
    设置当前用户的名字：    oGUI.props.vm.runtime.ioDevices.userData._username=strCurrentUser;
 
@@ -38,4 +40,20 @@ Scratch3.0打开后，会使用loadProject打开默认项目，所以可以从�
 
    获取舞台快照：oGUI.props.vm.renderer.requestSnapshot();
 
-实际运用，可参考./editor/js/control.js
+    上课期间，学生可能会沉迷于素材库中的角色而无法自拔，所以需要对添加角色造型和舞台背景的这两个操作进行适当控制。
+    实际实现请参考./editor/js/control.js中的function setNewControl()的定义。
+
+2.导出Preview，实现对编辑模式的控制
+
+平台中的项目文件，有些对学生是只能播放而不能编辑的，所以需要控制编辑器的状态。
+
+Preview（变量名为oVIEW）从scratch:///./src/views/preview/project-view.jsx?中导出：
+    var Preview = function (_React$Component) {
+       _inherits(Preview, _React$Component);
+       function Preview(props) {
+          _classCallCheck(this, Preview);
+          oVIEW=this;     //插入此行，用于导出Preview
+          var _this = _possibleConstructorReturn(this, (Preview.__proto__ || Object.getPrototypeOf(Preview)).call(this, props));
+
+    实际实现请参考./editor/js/control.js中的function setMode()的定义。
+
