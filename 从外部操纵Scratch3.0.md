@@ -3,26 +3,26 @@
 由于Scratch3.0本身体量十分庞大，且数据是通过webpack打包的，修改起来很不方便，所以我秉着“能不修改就不修改，能不添加就不添加”的原则，只是简单地开了几个窗口，并添加了少量的代码，一心只求能用就好。
 
 
-1.获取VMManager，实现对数据的控制
+<b>1.获取VMManager，实现对数据的控制</b>
 
 Scratch3.0打开后，会使用loadProject打开默认项目，所以可以从这个地方把VMManager导出来。
 
 文件路径：scratch:///./~/scratch-gui/dist/scratch-gui.js?
-
+<pre><code>
       key: "loadProject",
       value: function loadProject() {
         var _this2 = this;
-
         oGUI=this;                //添加一行，导出VMManager虚拟机管理器
-
         return this.props.vm.loadProject(this.props.projectData).then(function ()
-
+</code></pre>
 在得到VMManager（变量名为oGUI）后，就可实现对数据的操纵
 
    设置当前用户的名字：    oGUI.props.vm.runtime.ioDevices.userData._username=strCurrentUser;
 
    将当前项目保存到服务器：oGUI.props.vm.saveonlineProject(true);
+
    这段代码是自己加的：scratch:///./~/scratch-gui/dist/scratch-gui.js?
+<pre><code>
     key: "saveonlineProject",
     value: function saveonlineProject(bAutoSave) {
       var soundDescs = serializeSounds(this.runtime);
@@ -50,16 +50,21 @@ Scratch3.0打开后，会使用loadProject打开默认项目，所以可以从�
 		 });
       });
     }
+</code></pre>
    获取当前项目的project.json：oGUI.props.vm.toJSON();
 
    获取第i个角色的造型，其中0为舞台背景：oGUI.props.vm.runtime.targets[i].getCostumes();
 
    获取第i个角色的脚本，其中0为舞台：oGUI.props.vm.runtime.targets[1].blocks.getScripts();
+
    注意，从这里获取的脚本数据是零散的，不能直接用来插入到其它角色中，最好的办法是从整个项目里获取。
+
    请参考./editor/js/control.js中的function getSprites(ID)的定义。
 
    自定义空项目（没有角色，没有声音，只有一个空白背景。）:
+<pre><code>
     oGUI.props.vm.loadProject({"targets":[{"isStage":true,"name":"Stage","variables":{},"lists":{},"broadcasts":{},"blocks":{},"comments":{},"currentCostume":0,"costumes":[{"assetId":"cd21514d0531fdffb22204e0ec5ed84a","name":"背景1","md5ext":"cd21514d0531fdffb22204e0ec5ed84a.svg","dataFormat":"svg","rotationCenterX":240,"rotationCenterY":180}],"sounds":[],"volume":100,"layerOrder":0,"tempo":60,"videoTransparency":50,"videoState":"on","textToSpeechLanguage":null}],"monitors":[],"extensions":[],"meta":{"semver":"3.0.0","vm":"0.2.0-prerelease.20210120142104","agent":"Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.190 Safari/537.36"}});
+</code></pre>
 
    加载默认项目：oGUI.loadProject("0");
 
@@ -67,20 +72,23 @@ Scratch3.0打开后，会使用loadProject打开默认项目，所以可以从�
 
    获取舞台快照：oGUI.props.vm.renderer.requestSnapshot();
 
-    上课期间，学生可能会沉迷于素材库中的角色而无法自拔，所以需要对添加角色造型和舞台背景的这两个操作进行适当控制。
-    实际实现请参考./editor/js/control.js中的function setNewControl()的定义。
+   上课期间，学生可能会沉迷于素材库中的角色而无法自拔，所以需要对添加角色造型和舞台背景的这两个操作进行适当控制。
 
-2.导出Preview，实现对编辑模式的控制
+   实际实现请参考./editor/js/control.js中的function setNewControl()的定义。
+
+<b>2.导出Preview，实现对编辑模式的控制</b>
 
 平台中的项目文件，有些对学生是只能播放而不能编辑的，所以需要控制编辑器的状态。
 
 Preview（变量名为oVIEW）从scratch:///./src/views/preview/project-view.jsx?中导出：
+<pre><code>
     var Preview = function (_React$Component) {
        _inherits(Preview, _React$Component);
        function Preview(props) {
           _classCallCheck(this, Preview);
           oVIEW=this;     //插入此行，用于导出Preview
           var _this = _possibleConstructorReturn(this, (Preview.__proto__ || Object.getPrototypeOf(Preview)).call(this, props));
+</code></pre>
 
     切换到编辑模式oVIEW.props.setFullScreen(false);	//true为播放模式
 
