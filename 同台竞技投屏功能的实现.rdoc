@@ -1,8 +1,12 @@
-<b>教师通过广播系统1（主服务），向学生广播消息“INVITATION”;</b>
+<b>教师通过广播系统1（主服务），向学生广播邀请消息;</b>
+
+    ["INVITATION",""]
 
 <b>学生接收到广播，通过广播系统2（竞技服务），向舞台发送要参赛的角色名，并置strInvited为所选择的角色名；</b>
 
-此时，如下代码已经开始工作，投屏效果在舞台上可见：
+    ["NP","学生名",0,"+spritetofight.options[spritetofight.selectedIndex].value+"] //spritetofight.options[spritetofight.selectedIndex].value是角色在服务器上的缓存数据ID
+
+此时，如下代码已经开始工作，投屏效果在舞台上可见。
 
 <b>在指定角色坐标发生改变时，获取坐标数据</b>
 
@@ -244,4 +248,5 @@
 除了学生自己执行脚本，教师也可通过广播指令来实现远程控制。
 
     ["GREENFLAG",""]    开始播放
-    ["STOPALL",""]    停止全部
+    ["STOPALL",""]      停止全部
+    ["REBOOT"]          广播系统如果卡死，可以执行此指令，强制关闭广播系统。广播系统会在下一次客户端请求连接时自动启动。
