@@ -16,4 +16,4 @@
 
     同台竞技投屏的实现步骤和细节。
 
-已在[./wiki_resource](/LuciferStarSS/Scratch3.0_for_class/raw/main/wiki_resource/)中上传了一个[演示视频(点击下载)](/LuciferStarSS/Scratch3.0_for_class/raw/main/wiki_resource/demo.mp4)。
+已在[./wiki_resource](/LuciferStarSS/Scratch3.0_for_class/raw/main/wiki_resource/)中上传了一个[演示视频(点击下载demo.mp4)](/LuciferStarSS/Scratch3.0_for_class/raw/main/wiki_resource/demo.mp4)。
