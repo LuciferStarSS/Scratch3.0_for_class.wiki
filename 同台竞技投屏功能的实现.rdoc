@@ -91,6 +91,7 @@
     }`
 
 <b>在指定角色特效发生改变时，获取指定角色的特效</b>
+
 `    key: "setEffect",
     value: function setEffect(effectName, value) {
       if (!this.effects.hasOwnProperty(effectName)) return;
