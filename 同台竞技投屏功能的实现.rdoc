@@ -1,6 +1,12 @@
-文件：scratch:///./~/scratch-gui/dist/scratch-gui.js?
+<b>教师通过广播系统1（主服务），向学生广播消息“INVITATION”;</b>
+
+<b>学生接收到广播，通过广播系统2（竞技服务），向舞台发送要参赛的角色名，并置strInvited为所选择的角色名；</b>
+
+此时，如下代码已经开始工作，投屏效果可见：
 
 <b>在指定角色坐标发生改变时，获取坐标数据</b>
+
+文件：scratch:///./~/scratch-gui/dist/scratch-gui.js?
 
 ` key: "setXY",
     /**
@@ -125,3 +131,112 @@
       }
       this.runtime.requestTargetsUpdate(this);
     }`
+
+
+<b>通过广播服务2，向舞台转发接收到的包装成NP指令的数据：</b>
+
+文件：./editor/js/control.js
+
+`function  updateNP(nType,strArg)
+{
+      var content="[\"NP\",\""+uname+"\","+nType+",["+strArg+"]]";	//发送数据：当前用户名，(X坐标，Y坐标，方向，大小，造型文件，造型编号)
+      var msg = {'content':content, 'type': 'user', 'to':'Stage'};	//定向发送到Stage
+      sendMsgPlay(msg);
+}`
+
+<b>舞台接收到NP指令，由dealCommand()处理，并实时刷新舞台上对应角色的数据。</b>
+
+文件：./editor/play.php
+
+`     case "NP"://投屏命令：["NP",\""+uname+"\",["+x+","+y+","+r+","+s+"],\""+f+"\","+c+"]
+
+         /*
+            计划改造：
+                     初始化：   ["NP",\""+uname+"\",0,["SPRITE_FILE_MD5"]]
+                     更新坐标： ["NP",\""+uname+"\",1,["+x+","+y+"]]  //(x,y)			//jsonCOMMAND[3][0],jsonCOMMAND[3][1]
+                     更新方向： ["NP",\""+uname+"\",2,["+r+"]]	      //rotation		//jsonCOMMAND[3][0]
+                     更新大小： ["NP",\""+uname+"\",3,["+s+"]]        //size			//jsonCOMMAND[3][0]
+                     更新造型： ["NP",\""+uname+"\",4,["+f+","+c+"]]  //costumesfile,costumesid	//jsonCOMMAND[3][0],jsonCOMMAND[3][1]
+                     更新特效： ["NP",\""+uname+"\",5,["+t+","+n+"]]  //type,number		//jsonCOMMAND[3][0],jsonCOMMAND[3][1]
+         */
+         var nId=arrPlayer.indexOf(jsonCOMMAND[1]);//indexOf()如果找不到，返回-1。
+
+         if(nId>-1)//在当前项目中已经存在该选手，则直接更新选手的坐标、方向和大小数据。
+         {
+             switch(jsonCOMMAND[2]){
+             case 1:
+                oGUI.props.vm.runtime.targets[nId].setXY(jsonCOMMAND[3][0],jsonCOMMAND[3][1]);	//设置角色坐标
+             break;
+
+             case 2:
+                oGUI.props.vm.runtime.targets[nId].setDirection(jsonCOMMAND[3]);		//设置角色方向
+             break;
+
+             case 3:
+                oGUI.props.vm.runtime.targets[nId].setSize(jsonCOMMAND[3]);			//设置角色大小
+             break;
+
+             case 4:
+                var nCID=parseInt(jsonCOMMAND[3][1])+1;
+                if(arrPlayerCurrentCostume[nId]==undefined)
+                {
+                   arrPlayerCurrentCostume[nId]=nCID;
+                   oGUI.props.vm.runtime.targets[nId].setCostume(nCID);				//设置角色造型
+                }
+                else if(arrPlayerCurrentCostume[nId]!=nCID)
+                {
+                   arrPlayerCurrentCostume[nId]=nCID;
+                   oGUI.props.vm.runtime.targets[nId].setCostume(nCID);				//设置角色造型
+                }
+             break;
+
+             case 5:
+                oGUI.props.vm.runtime.targets[nId].setEffect(jsonCOMMAND[3][0],jsonCOMMAND[3][1]);				//设置颜色特效
+             break;
+
+             default: break;
+             }
+         }
+         else//如果找不到，存在三种情况：0.当前的arrPlayer数据非最新；1.该选手为第一次出现，需要执行添加操作；2.该选手正在被添加中。
+         {
+            for(var i=0;i<oGUI.props.vm.runtime.targets.length ;i++){			//为确保arrPlayer中为最新数据，重新更新一下。
+               arrPlayer[i]=oGUI.props.vm.runtime.targets[i].getName();			//由于添加角色操作，用时较长，且无回调消息可获取，所以只能在要用前，主动更新一下。
+            }
+
+            nId=arrPlayer.indexOf(jsonCOMMAND[1]);					//再次查询一下当前项目中是否有该选手
+
+            if(nId>-1)//该选手已经成功添加，则直接更新选手的坐标、方向和大小数据。
+            {
+               //oGUI.props.vm.runtime.targets[nId].setXY(jsonCOMMAND[2][0],jsonCOMMAND[2][1]);
+               //oGUI.props.vm.runtime.targets[nId].setDirection(jsonCOMMAND[2][2]);
+               //oGUI.props.vm.runtime.targets[nId].setSize(jsonCOMMAND[2][3]);
+            }
+            else//没找到，还剩两种情况
+            {
+               if(arrPlayerDelayed.indexOf(jsonCOMMAND[1])==-1)//该选手的确没有被执行过添加操作，则添加。
+               {
+		  //此处数据，应该从文件获取，而非直接通过socket传递，否则会出现大文件丢数据的问题。
+		  //其它操作，请参考index.php的INVITATION
+                  arrPlayerDelayed.push(jsonCOMMAND[1]);				//正被插入的选手，数据可以持续保存。删除操作在收到STOPALL或INVITATION消息后执行。
+                  //预设内置小车造型+显示姓名
+                  //var objSprite = "{\"name\":\""+ jsonCOMMAND[1] +"\",\"tags\":[],\"isStage\":false,\"variables\":{},\"costumes\":[{\"assetId\":\"7d25141fd5d55013c14982eebf810e29\",\"name\":\""+jsonCOMMAND[1]+"\",\"bitmapResolution\":1,\"md5ext\":\"7d25141fd5d55013c14982eebf810e29.png\",\"dataFormat\":\"png\",\"rotationCenterX\":100,\"rotationCenterY\":50}],\"sounds\":[],\"blocks\":{\"Zo(K~r:BL_4^[*3E8dBD\":{\"opcode\":\"event_whenflagclicked\",\"next\":\"/6H7Ofvp^.SD)?H0wPt)\",\"parent\":null,\"inputs\":{},\"fields\":{},\"shadow\":false,\"topLevel\":true,\"x\":22,\"y\":69},\"/6H7Ofvp^.SD)?H0wPt)\":{\"opcode\":\"looks_say\",\"next\":null,\"parent\":\"Zo(K~r:BL_4^[*3E8dBD\",\"inputs\":{\"MESSAGE\":[1,[10,\"" + jsonCOMMAND[1] + "\"]]}}}}";
+
+                  //选手自定义造型+显示姓名
+                  //var objSprite = "{\"name\":\""+ jsonCOMMAND[1] +"\",\"tags\":[],\"isStage\":false,\"variables\":{},\"costumes\":[{\"assetId\":\""+ jsonCOMMAND[3].substr(0,32) +"\",\"name\":\""+jsonCOMMAND[1]+"\",\"bitmapResolution\":1,\"md5ext\":\""+ jsonCOMMAND[3] +"\",\"dataFormat\":\"png\",\"rotationCenterX\":100,\"rotationCenterY\":50}],\"sounds\":[],\"blocks\":{\"Zo(K~r:BL_4^[*3E8dBD\":{\"opcode\":\"event_whenflagclicked\",\"next\":\"/6H7Ofvp^.SD)?H0wPt)\",\"parent\":null,\"inputs\":{},\"fields\":{},\"shadow\":false,\"topLevel\":true,\"x\":22,\"y\":69},\"/6H7Ofvp^.SD)?H0wPt)\":{\"opcode\":\"looks_say\",\"next\":null,\"parent\":\"Zo(K~r:BL_4^[*3E8dBD\",\"inputs\":{\"MESSAGE\":[1,[10,\"" + jsonCOMMAND[1] + "\"]]}}}}";
+
+                  //选手自定义造型+显示姓名+运动计时
+                  var objSprite = "{\"name\":\""+ jsonCOMMAND[1] +"\",\"tags\":[],\"isStage\":false,\"variables\":{},\"costumes\":[{\"assetId\":\""+ jsonCOMMAND[3].substr(0,32) +"\",\"name\":\""+jsonCOMMAND[1]+"\",\"bitmapResolution\":1,\"md5ext\":\""+ jsonCOMMAND[3] +"\",\"dataFormat\":\"png\",\"rotationCenterX\":100,\"rotationCenterY\":50}],\"sounds\":[],\"variables\":{\"^DoYu47@*@:68:}|8I}s\":[\"t1\",406.87],\"SUgR:Xx!(`MMp,1yirzm\":[\"t2\",0]},\"blocks\":{\"Zo(K~r:BL_4^[*3E8dBD\":{\"opcode\":\"event_whenflagclicked\",\"next\":\"/6H7Ofvp^.SD)?H0wPt)\",\"parent\":null,\"inputs\":{},\"fields\":{},\"shadow\":false,\"topLevel\":true,\"x\":-858,\"y\":-457},\"/6H7Ofvp^.SD)?H0wPt)\":{\"opcode\":\"looks_say\",\"next\":\"FO#8.eB5g-oP#-cqhXv5\",\"parent\":\"Zo(K~r:BL_4^[*3E8dBD\",\"inputs\":{\"MESSAGE\":[1,[10,\""+jsonCOMMAND[1]+"\"]]},\"fields\":{},\"shadow\":false,\"topLevel\":false},\"@%MrjFV}049qC=Nj3^mh\":{\"opcode\":\"control_forever\",\"next\":null,\"parent\":\"p,fn0imj[$qVj0a*j0KN\",\"inputs\":{\"SUBSTACK\":[2,\":meNgu/Jg(Ev0L*HdS=V\"]},\"fields\":{},\"shadow\":false,\"topLevel\":false},\":meNgu/Jg(Ev0L*HdS=V\":{\"opcode\":\"control_if\",\"next\":\"}rBGcmP_d$COOey6}50Q\",\"parent\":\"@%MrjFV}049qC=Nj3^mh\",\"inputs\":{\"CONDITION\":[2,\":p=c3_W3QJVo|)oymdHv\"],\"SUBSTACK\":[2,\"jQ`n7-8Vw9o.vF/Rk6R)\"]},\"fields\":{},\"shadow\":false,\"topLevel\":false},\":p=c3_W3QJVo|)oymdHv\":{\"opcode\":\"sensing_touchingcolor\",\"next\":null,\"parent\":\":meNgu/Jg(Ev0L*HdS=V\",\"inputs\":{\"COLOR\":[1,[9,\"#3b10ff\"]]},\"fields\":{},\"shadow\":false,\"topLevel\":false},\"jQ`n7-8Vw9o.vF/Rk6R)\":{\"opcode\":\"data_setvariableto\",\"next\":null,\"parent\":\":meNgu/Jg(Ev0L*HdS=V\",\"inputs\":{\"VALUE\":[3,\"7(Fk8GuD.gOcT)d3[;*+\",[10,\"0\"]]},\"fields\":{\"VARIABLE\":[\"t1\",\"^DoYu47@*@:68:}|8I}s\"]},\"shadow\":false,\"topLevel\":false},\"7(Fk8GuD.gOcT)d3[;*+\":{\"opcode\":\"sensing_timer\",\"next\":null,\"parent\":\"jQ`n7-8Vw9o.vF/Rk6R)\",\"inputs\":{},\"fields\":{},\"shadow\":false,\"topLevel\":false},\"}rBGcmP_d$COOey6}50Q\":{\"opcode\":\"control_if\",\"next\":null,\"parent\":\":meNgu/Jg(Ev0L*HdS=V\",\"inputs\":{\"CONDITION\":[2,\"cvj?m6qVk/~kYQLMB7Cc\"],\"SUBSTACK\":[2,\"*iO!tF?;N%w3f_O#PGF!\"]},\"fields\":{},\"shadow\":false,\"topLevel\":false},\"cvj?m6qVk/~kYQLMB7Cc\":{\"opcode\":\"sensing_touchingcolor\",\"next\":null,\"parent\":\"}rBGcmP_d$COOey6}50Q\",\"inputs\":{\"COLOR\":[1,[9,\"#ff0000\"]]},\"fields\":{},\"shadow\":false,\"topLevel\":false},\"*iO!tF?;N%w3f_O#PGF!\":{\"opcode\":\"data_setvariableto\",\"next\":\"Y[nEjmKTn^wg?uMC2kB2\",\"parent\":\"}rBGcmP_d$COOey6}50Q\",\"inputs\":{\"VALUE\":[3,\"V!N(W4H@ui;m6%z+B*dh\",[10,\"0\"]]},\"fields\":{\"VARIABLE\":[\"t1\",\"^DoYu47@*@:68:}|8I}s\"]},\"shadow\":false,\"topLevel\":false},\"V!N(W4H@ui;m6%z+B*dh\":{\"opcode\":\"operator_subtract\",\"next\":null,\"parent\":\"*iO!tF?;N%w3f_O#PGF!\",\"inputs\":{\"NUM1\":[3,\"d@cIcf6JIWE}!bv;q9O?\",[4,\"\"]],\"NUM2\":[3,[12,\"t1\",\"^DoYu47@*@:68:}|8I}s\"],[4,\"\"]]},\"fields\":{},\"shadow\":false,\"topLevel\":false},\"d@cIcf6JIWE}!bv;q9O?\":{\"opcode\":\"sensing_timer\",\"next\":null,\"parent\":\"V!N(W4H@ui;m6%z+B*dh\",\"inputs\":{},\"fields\":{},\"shadow\":false,\"topLevel\":false},\"d*Y%Pwk^XtFX;Ng~5e`u\":{\"opcode\":\"looks_say\",\"next\":null,\"parent\":\"I.ce1Y,!t2eDxWG@C;gO\",\"inputs\":{\"MESSAGE\":[3,\"NgEfX^.S*4xq)Z`VR[e#\",[10,\"你好！\"]]},\"fields\":{},\"shadow\":false,\"topLevel\":false},\"Y[nEjmKTn^wg?uMC2kB2\":{\"opcode\":\"control_if\",\"next\":null,\"parent\":\"*iO!tF?;N%w3f_O#PGF!\",\"inputs\":{\"SUBSTACK\":[2,\"I.ce1Y,!t2eDxWG@C;gO\"],\"CONDITION\":[2,\"+Z|BUbKx]a:8)P4OagwV\"]},\"fields\":{},\"shadow\":false,\"topLevel\":false},\"+Z|BUbKx]a:8)P4OagwV\":{\"opcode\":\"operator_equals\",\"next\":null,\"parent\":\"Y[nEjmKTn^wg?uMC2kB2\",\"inputs\":{\"OPERAND1\":[3,[12,\"t2\",\"SUgR:Xx!(`MMp,1yirzm\"],[10,\"\"]],\"OPERAND2\":[1,[10,\"0\"]]},\"fields\":{},\"shadow\":false,\"topLevel\":false},\"I.ce1Y,!t2eDxWG@C;gO\":{\"opcode\":\"data_setvariableto\",\"next\":\"d*Y%Pwk^XtFX;Ng~5e`u\",\"parent\":\"Y[nEjmKTn^wg?uMC2kB2\",\"inputs\":{\"VALUE\":[3,[12,\"t1\",\"^DoYu47@*@:68:}|8I}s\"],[10,\"0\"]]},\"fields\":{\"VARIABLE\":[\"t2\",\"SUgR:Xx!(`MMp,1yirzm\"]},\"shadow\":false,\"topLevel\":false},\"FO#8.eB5g-oP#-cqhXv5\":{\"opcode\":\"data_setvariableto\",\"next\":\"p,fn0imj[$qVj0a*j0KN\",\"parent\":\"/6H7Ofvp^.SD)?H0wPt)\",\"inputs\":{\"VALUE\":[1,[10,\"0\"]]},\"fields\":{\"VARIABLE\":[\"t1\",\"^DoYu47@*@:68:}|8I}s\"]},\"shadow\":false,\"topLevel\":false},\"p,fn0imj[$qVj0a*j0KN\":{\"opcode\":\"data_setvariableto\",\"next\":\"@%MrjFV}049qC=Nj3^mh\",\"parent\":\"FO#8.eB5g-oP#-cqhXv5\",\"inputs\":{\"VALUE\":[1,[10,\"0\"]]},\"fields\":{\"VARIABLE\":[\"t2\",\"SUgR:Xx!(`MMp,1yirzm\"]},\"shadow\":false,\"topLevel\":false},\"NgEfX^.S*4xq)Z`VR[e#\":{\"opcode\":\"operator_join\",\"next\":null,\"parent\":\"d*Y%Pwk^XtFX;Ng~5e`u\",\"inputs\":{\"STRING1\":[1,[10,\""+jsonCOMMAND[1]+"：\"]],\"STRING2\":[3,[12,\"t2\",\"SUgR:Xx!(`MMp,1yirzm\"],[10,\""+jsonCOMMAND[1]+"\"]]},\"fields\":{},\"shadow\":false,\"topLevel\":false}}}";
+
+
+                  var strStudent=jsonCOMMAND[1];
+                  $.post("loadScript.php?t=" + Math.random(), { "S":jsonCOMMAND[3] }, (function(strStudent){ return function(data){ 
+                        var jsondata=JSON.parse(data); 
+                        jsondata["name"]=strStudent;
+                        jsondata["blocks"]={"[Hk%KZ[nBuUB@J-g8:by":{"opcode":"event_whenflagclicked","next":"pj7L#^k03uy5V{tVed9a","parent":null,"inputs":{},"fields":{},"shadow":false,"topLevel":true,"x":59,"y":145},"pj7L#^k03uy5V{tVed9a":{"opcode":"looks_say","next":null,"parent":"[Hk%KZ[nBuUB@J-g8:by","inputs":{"MESSAGE":[1,[10,strStudent]]},"fields":{},"shadow":false,"topLevel":false}};//{};//将学生名字显示在舞台上。
+                        oGUI.props.vm.addSprite(jsondata); 
+                   }})(strStudent) );
+               }
+               //else //该选手处于正在插入的状态，只需要等待。
+               //{}
+            }
+         }`
