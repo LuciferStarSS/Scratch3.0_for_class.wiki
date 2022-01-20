@@ -11,8 +11,7 @@
 
 <b>在指定角色坐标发生改变时，获取坐标数据</b>
 
-文件：scratch:///./~/scratch-gui/dist/scratch-gui.js?
-
+    文件：scratch:///./~/scratch-gui/dist/scratch-gui.js?
     key: "setXY",
     /**
      * Set the X and Y coordinates.
@@ -49,7 +48,8 @@
 
 <b>在指定角色方向发生改变时，，获取方向</b>
 
-   key: "setDirection",
+    文件：scratch:///./~/scratch-gui/dist/scratch-gui.js?
+    key: "setDirection",
     value: function setDirection(direction) {
       if (this.isStage) {
         return;
@@ -74,6 +74,7 @@
 
 <b>在指定角色大小发生改变时，获取指定角色的大小</b>
 
+    文件：scratch:///./~/scratch-gui/dist/scratch-gui.js?
     key: "setSize",
     value: function setSize(size) {
       if (this.isStage) {
@@ -103,6 +104,7 @@
 
 <b>在指定角色特效发生改变时，获取指定角色的特效</b>
 
+    文件：scratch:///./~/scratch-gui/dist/scratch-gui.js?
     key: "setEffect",
     value: function setEffect(effectName, value) {
       if (!this.effects.hasOwnProperty(effectName)) return;
@@ -119,6 +121,7 @@
 
 <b>在指定角色造型发生改变时，获取指定角色的造型</b>
 
+    文件：scratch:///./~/scratch-gui/dist/scratch-gui.js?
     key: "setCostume",
     value: function setCostume(index) {
       // Keep the costume index within possible values.
@@ -140,8 +143,7 @@
 
 <b>通过广播服务2，向舞台转发接收到的包装成NP指令的数据：</b>
 
-文件：./editor/js/control.js
-
+    文件：./editor/js/control.js
     function  updateNP(nType,strArg)
     {
       var content="[\"NP\",\""+uname+"\","+nType+",["+strArg+"]]";	//发送数据：当前用户名，(X坐标，Y坐标，方向，大小，造型文件，造型编号)
@@ -151,9 +153,8 @@
 
 <b>舞台接收到NP指令，由dealCommand()处理，并实时刷新舞台上对应角色的数据。</b>
 
-文件：./editor/play.php
-
-     case "NP"://投屏命令：["NP",\""+uname+"\",["+x+","+y+","+r+","+s+"],\""+f+"\","+c+"]
+    文件：./editor/play.php
+    case "NP"://投屏命令：["NP",\""+uname+"\",["+x+","+y+","+r+","+s+"],\""+f+"\","+c+"]
 
          /*
             计划改造：
