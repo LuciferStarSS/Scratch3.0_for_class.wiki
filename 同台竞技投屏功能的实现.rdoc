@@ -2,13 +2,13 @@
 
 <b>学生接收到广播，通过广播系统2（竞技服务），向舞台发送要参赛的角色名，并置strInvited为所选择的角色名；</b>
 
-此时，如下代码已经开始工作，投屏效果可见：
+此时，如下代码已经开始工作，投屏效果在舞台上可见：
 
 <b>在指定角色坐标发生改变时，获取坐标数据</b>
 
 文件：scratch:///./~/scratch-gui/dist/scratch-gui.js?
 
-` key: "setXY",
+    key: "setXY",
     /**
      * Set the X and Y coordinates.
      * @param {!number} x New X coordinate, in Scratch coordinates.
@@ -40,11 +40,11 @@
     /**
      * Get the rendered direction and scale, after applying rotation style.
      * @return {object<string, number>} Direction and scale to render.
-     */`
+     */
 
 <b>在指定角色方向发生改变时，，获取方向</b>
 
-`   key: "setDirection",
+   key: "setDirection",
     value: function setDirection(direction) {
       if (this.isStage) {
         return;
@@ -65,11 +65,11 @@
         }
       }
       this.runtime.requestTargetsUpdate(this);
-    }`
+    }
 
 <b>在指定角色大小发生改变时，获取指定角色的大小</b>
 
-`    key: "setSize",
+    key: "setSize",
     value: function setSize(size) {
       if (this.isStage) {
         return;
@@ -94,11 +94,11 @@
         }
       }
       this.runtime.requestTargetsUpdate(this);
-    }`
+    }
 
 <b>在指定角色特效发生改变时，获取指定角色的特效</b>
 
-`    key: "setEffect",
+    key: "setEffect",
     value: function setEffect(effectName, value) {
       if (!this.effects.hasOwnProperty(effectName)) return;
       this.effects[effectName] = value;
@@ -110,11 +110,11 @@
           this.runtime.requestRedraw();
         }
       }
-    }`
+    }
 
 <b>在指定角色造型发生改变时，获取指定角色的造型</b>
 
-`    key: "setCostume",
+    key: "setCostume",
     value: function setCostume(index) {
       // Keep the costume index within possible values.
       index = Math.round(index);
@@ -130,25 +130,25 @@
         }
       }
       this.runtime.requestTargetsUpdate(this);
-    }`
+    }
 
 
 <b>通过广播服务2，向舞台转发接收到的包装成NP指令的数据：</b>
 
 文件：./editor/js/control.js
 
-`function  updateNP(nType,strArg)
-{
+    function  updateNP(nType,strArg)
+    {
       var content="[\"NP\",\""+uname+"\","+nType+",["+strArg+"]]";	//发送数据：当前用户名，(X坐标，Y坐标，方向，大小，造型文件，造型编号)
       var msg = {'content':content, 'type': 'user', 'to':'Stage'};	//定向发送到Stage
       sendMsgPlay(msg);
-}`
+    }
 
 <b>舞台接收到NP指令，由dealCommand()处理，并实时刷新舞台上对应角色的数据。</b>
 
 文件：./editor/play.php
 
-`     case "NP"://投屏命令：["NP",\""+uname+"\",["+x+","+y+","+r+","+s+"],\""+f+"\","+c+"]
+     case "NP"://投屏命令：["NP",\""+uname+"\",["+x+","+y+","+r+","+s+"],\""+f+"\","+c+"]
 
          /*
             计划改造：
@@ -239,4 +239,9 @@
                //else //该选手处于正在插入的状态，只需要等待。
                //{}
             }
-         }`
+         }
+
+除了学生自己执行脚本，教师也可通过广播指令来实现远程控制。
+
+    ["GREENFLAG",""]    开始播放
+    ["STOPALL",""]    停止全部
