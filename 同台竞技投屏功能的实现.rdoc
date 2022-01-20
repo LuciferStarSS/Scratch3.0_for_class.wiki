@@ -1,0 +1,126 @@
+文件：scratch:///./~/scratch-gui/dist/scratch-gui.js?
+
+<b>在指定角色坐标发生改变时，获取坐标数据</b>
+
+` key: "setXY",
+    /**
+     * Set the X and Y coordinates.
+     * @param {!number} x New X coordinate, in Scratch coordinates.
+     * @param {!number} y New Y coordinate, in Scratch coordinates.
+     * @param {?boolean} force Force setting X/Y, in case of dragging
+     */
+    value: function setXY(x, y, force) {
+      if (this.isStage) return;
+      if (this.dragging && !force) return;
+      var oldX = this.x;
+      var oldY = this.y;
+      if (this.renderer) {
+        var position = this.renderer.getFencedPositionOfDrawable(this.drawableID, [x, y]);
+        this.x = position[0];
+        this.y = position[1];
+        this.renderer.updateDrawablePosition(this.drawableID, position);
+        if (this.visible) {
+          this.emit(RenderedTarget.EVENT_TARGET_VISUAL_CHANGE, this);
+          this.runtime.requestRedraw();
+        }
+      } else {
+        this.x = x;
+        this.y = y;
+      }
+      if(strInvited == this.sprite.name) updateNP(1,this.x+","+this.y);      //获取坐标
+      this.emit(RenderedTarget.EVENT_TARGET_MOVED, this, oldX, oldY, force);
+      this.runtime.requestTargetsUpdate(this);
+    }
+    /**
+     * Get the rendered direction and scale, after applying rotation style.
+     * @return {object<string, number>} Direction and scale to render.
+     */`
+
+<b>在指定角色方向发生改变时，，获取方向</b>
+
+`   key: "setDirection",
+    value: function setDirection(direction) {
+      if (this.isStage) {
+        return;
+      }
+      if (!isFinite(direction)) {
+        return;
+      } // Keep direction between -179 and +180.
+      this.direction = MathUtil.wrapClamp(direction, -179, 180);
+      if (this.renderer) {
+        var _this$_getRenderedDir = this._getRenderedDirectionAndScale(),
+            renderedDirection = _this$_getRenderedDir.direction,
+            scale = _this$_getRenderedDir.scale;
+        this.renderer.updateDrawableDirectionScale(this.drawableID, renderedDirection, scale);
+        if (this.visible) {
+          this.emit(RenderedTarget.EVENT_TARGET_VISUAL_CHANGE, this);
+          if(strInvited == this.sprite.name) updateNP(2,this.direction);   //获取方向
+          this.runtime.requestRedraw();
+        }
+      }
+      this.runtime.requestTargetsUpdate(this);
+    }`
+
+<b>在指定角色大小发生改变时，获取指定角色的大小</b>
+
+`    key: "setSize",
+    value: function setSize(size) {
+      if (this.isStage) {
+        return;
+      }
+      if (this.renderer) {
+        // Clamp to scales relative to costume and stage size.
+        // See original ScratchSprite.as:setSize.
+        var costumeSize = this.renderer.getCurrentSkinSize(this.drawableID);
+        var origW = costumeSize[0];
+        var origH = costumeSize[1];
+        var minScale = Math.min(1, Math.max(5 / origW, 5 / origH));
+        var maxScale = Math.min(1.5 * this.runtime.constructor.STAGE_WIDTH / origW, 1.5 * this.runtime.constructor.STAGE_HEIGHT / origH);
+        this.size = MathUtil.clamp(size / 100, minScale, maxScale) * 100;
+        var _this$_getRenderedDir2 = this._getRenderedDirectionAndScale(),
+            direction = _this$_getRenderedDir2.direction,
+            scale = _this$_getRenderedDir2.scale;
+        this.renderer.updateDrawableDirectionScale(this.drawableID, direction, scale);
+        if (this.visible) {
+          this.emit(RenderedTarget.EVENT_TARGET_VISUAL_CHANGE, this);
+          if(strInvited == this.sprite.name) updateNP(3,this.size);   //获取大小
+          this.runtime.requestRedraw();
+        }
+      }
+      this.runtime.requestTargetsUpdate(this);
+    }`
+
+<b>在指定角色特效发生改变时，获取指定角色的特效</b>
+`    key: "setEffect",
+    value: function setEffect(effectName, value) {
+      if (!this.effects.hasOwnProperty(effectName)) return;
+      this.effects[effectName] = value;
+      if (this.renderer) {
+        this.renderer.updateDrawableEffect(this.drawableID, effectName, value);
+        if (this.visible) {
+          this.emit(RenderedTarget.EVENT_TARGET_VISUAL_CHANGE, this);
+          if(strInvited == this.sprite.name) updateNP(5,"\""+effectName+"\","+value);//获取特效
+          this.runtime.requestRedraw();
+        }
+      }
+    }`
+
+<b>在指定角色造型发生改变时，获取指定角色的造型</b>
+
+`    key: "setCostume",
+    value: function setCostume(index) {
+      // Keep the costume index within possible values.
+      index = Math.round(index);
+      if ([Infinity, -Infinity, NaN].includes(index)) index = 0;
+      this.currentCostume = MathUtil.wrapClamp(index, 0, this.sprite.costumes.length - 1);
+      if (this.renderer) {
+        var costume = this.getCostumes()[this.currentCostume];
+        this.renderer.updateDrawableSkinId(this.drawableID, costume.skinId);
+        if (this.visible) {
+          this.emit(RenderedTarget.EVENT_TARGET_VISUAL_CHANGE, this);
+          if(strInvited == this.sprite.name) updateNP(4,"\""+this.sprite.costumes[this.currentCostume].md5+"\",\""+this.currentCostume+"\"");//获取造型
+          this.runtime.requestRedraw();
+        }
+      }
+      this.runtime.requestTargetsUpdate(this);
+    }`
