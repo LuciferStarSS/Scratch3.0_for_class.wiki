@@ -6,4 +6,6 @@
 
 [自动备份的实现](https://github.com/LuciferStarSS/Scratch3.0_for_class/wiki/%E8%87%AA%E5%8A%A8%E5%A4%87%E4%BB%BD%E7%9A%84%E5%AE%9E%E7%8E%B0)
 
+[同台竞技投屏功能的实现](https://github.com/LuciferStarSS/Scratch3.0_for_class/wiki/%E5%90%8C%E5%8F%B0%E7%AB%9E%E6%8A%80%E6%8A%95%E5%B1%8F%E5%8A%9F%E8%83%BD%E7%9A%84%E5%AE%9E%E7%8E%B0)
+
 已在./wiki_resource中上传4个演示视频。
