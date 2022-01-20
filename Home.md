@@ -1,5 +1,7 @@
 ![UI](https://github.com/LuciferStarSS/Scratch3.0_for_class/blob/main/wiki_resource/%E5%8A%9F%E8%83%BD.png)
 
+[目录结构](https://github.com/LuciferStarSS/Scratch3.0_for_class/wiki/%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84)
+
 [关于Scratch3.0生成的.SB3文件](https://github.com/LuciferStarSS/Scratch3.0_for_class/wiki/%E5%85%B3%E4%BA%8EScratch3.0%E7%94%9F%E6%88%90%E7%9A%84.SB3%E6%96%87%E4%BB%B6)
 
     简单剖析了一个.SB3文件实例。
