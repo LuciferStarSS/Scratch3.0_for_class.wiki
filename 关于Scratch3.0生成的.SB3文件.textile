@@ -1,9 +1,7 @@
-关于Scratch3.0生成的.SB3文件
-
 Scratch3.0生成的.SB3文件，是一个PK压缩文件，里面应包含：
-1. project.json，
-2. 图片资源(.png,.jpg,.svg)，或
-3. 声音资源(.wav)。
+<pre><code>    1. project.json，
+    2. 图片资源(.png,.jpg,.svg)，或
+    3. 声音资源(.wav)。</code></pre>
 
 !https://github.com/LuciferStarSS/Scratch3.0_for_class/blob/main/wiki_resource/1.png!
 以上图为例，生成的.SB3文件中的project.json，保存了整个项目的所有数据信息。
