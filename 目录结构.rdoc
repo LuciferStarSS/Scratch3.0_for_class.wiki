@@ -3,7 +3,24 @@
 
 当前项目，目录结构如下：
     ./
-     |editor/                      //从scratch-www的Node.JS中剥离出来的Scratch编辑器                
+     |editor/                      //从scratch-www的Node.JS中剥离出来的Scratch编辑器
+     |       |js\                        //
+     |       |  |jquery.js
+     |       |  |common.bundle.js            //bundle解包主程序？
+     |       |  |polyfill.min.js
+     |       |  |projects.bundle.js          //Scratch3.0内核程序完整数据包
+     |       |  |projects.intl.js            //多语言包
+     |       |  |control.js                  //外部操控Scratch3.0功能支持
+     |       |  |websocket.js                //上课管理广播服务控制
+     |       |  |playsocket.js               //同台竞技投屏广播服务控制
+     |       |  |drag.js                     //DIV窗口拖曳支持
+     |       |  |page.js                     //分组功能支持
+     |       |static\                     //官网不可访问，所以把资源改到到本地了。
+     |              |asset\                     //角色库资源
+     |              |assets\                    //教程中图片资源，视频还在远程可访问的服务器上
+     |              |blocks-media\              //积木图片资源
+     |              |chunks\                    //教程数据
+     |              |json_index\                //资源索引
      |include/                     //配置数据
      |data/                        //班级管理数据
      |     |config/                     //存放班级分组功能需要的数据
