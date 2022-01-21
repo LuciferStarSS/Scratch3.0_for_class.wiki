@@ -4,41 +4,43 @@
 当前项目，目录结构如下：
     ./
      |editor/                      //从scratch-www的Node.JS中剥离出来的Scratch编辑器
-     |       |js\                        //
-     |       |  |jquery.js
-     |       |  |common.bundle.js            //bundle解包主程序？
-     |       |  |polyfill.min.js
-     |       |  |projects.bundle.js          //Scratch3.0内核程序完整数据包
-     |       |  |projects.intl.js            //多语言包
-     |       |  |control.js                  //外部操控Scratch3.0功能支持
-     |       |  |websocket.js                //上课管理广播服务控制
-     |       |  |playsocket.js               //同台竞技投屏广播服务控制
-     |       |  |drag.js                     //DIV窗口拖曳支持
-     |       |  |page.js                     //分组功能支持
-     |       |static\                     //官网不可访问，所以把资源改到到本地了。
-     |              |asset\                     //角色库资源
-     |              |assets\                    //教程中图片资源，视频还在远程可访问的服务器上
-     |              |blocks-media\              //积木图片资源
-     |              |chunks\                    //教程数据
-     |              |json_index\                //资源索引
+     |      |js\                        //
+     |      |  |jquery.js
+     |      |  |common.bundle.js            //bundle解包主程序？
+     |      |  |polyfill.min.js
+     |      |  |projects.bundle.js          //Scratch3.0内核程序完整数据包
+     |      |  |projects.intl.js            //多语言包
+     |      |  |control.js                  //外部操控Scratch3.0功能支持
+     |      |  |websocket.js                //上课管理广播服务控制
+     |      |  |playsocket.js               //同台竞技投屏广播服务控制
+     |      |  |drag.js                     //DIV窗口拖曳支持
+     |      |  |page.js                     //分组功能支持
+     |      |static\                     //官网不可访问，所以把资源改到到本地了。
+     |             |asset\                     //角色库资源
+     |             |assets\                    //教程中图片资源，视频还在远程可访问的服务器上
+     |             |blocks-media\              //积木图片资源
+     |             |chunks\                    //教程数据
+     |             |json_index\                //资源索引
      |include/                     //配置数据
+     |       |config.inc.php            //站点配置
+     |       |names.inc.php             //账号数据
      |data/                        //班级管理数据
-     |     |config/                     //存放班级分组功能需要的数据
-     |     |       |1/                       //班级ID。一个班级有4个文件：
-     |     |       |  |班级ID.group.dat          //每个成员所对应的组
-     |     |       |  |班级ID.member.dat         //每个组中所包含的成员
-     |     |       |  |班级ID_分组类型.pos.dat    //成员标签位置
-     |     |       |  |group_班级ID.conf         //分组类型。数据为0,3或4。
-     |     |       |2/
-     |     |       |3/
-     |     |scripts/                    //存放同组分享功能中的数据
-     |             |1/                       //班级ID
-     |             |  |角色临时文件               //文件名为该角色数据初次建立时的MD5值分组类型。
-     |             |                             //角色经过修改后，MD5值会变，导致产生过多垃圾数据，
-     |             |                             //使用唯一值后，就环保节能了。
-     |             |                             //一人一角色一文件
-     |             |2/
-     |             |3/
+     |    |config/                     //存放班级分组功能需要的数据
+     |    |       |1/                       //班级ID。一个班级有4个文件：
+     |    |       |  |班级ID.group.dat          //每个成员所对应的组
+     |    |       |  |班级ID.member.dat         //每个组中所包含的成员
+     |    |       |  |班级ID_分组类型.pos.dat    //成员标签位置
+     |    |       |  |group_班级ID.conf         //分组类型。数据为0,3或4。
+     |    |       |2/
+     |    |       |3/
+     |    |scripts/                    //存放同组分享功能中的数据
+     |            |1/                       //班级ID
+     |            | |角色临时文件               //文件名为该角色数据初次建立时的MD5值分组类型。
+     |            |                             //角色经过修改后，MD5值会变，导致产生过多垃圾数据，
+     |            |                             //使用唯一值后，就环保节能了。
+     |            |                             //一人一角色一文件
+     |            |2/
+     |            |3/
      |student_works/               //学生作品，此目录可以在./include/config.inc.php里修改$student_works。
      |             |               //为保证安全，尽量不放在WEB目录中。
      |             |三（1）班/           //班级
