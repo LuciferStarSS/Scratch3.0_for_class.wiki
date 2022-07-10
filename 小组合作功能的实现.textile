@@ -23,8 +23,10 @@
 （1）生成数据
 这段代码，以遍历的方式，获取了当前作品的所有背景和角色的信息，通过saveScript.php，将数据保存到服务器的临时目录中，文件名为数据的MD5值。
 !https://github.com/LuciferStarSS/Scratch3.0_for_class/blob/main/wiki_resource/f5.png!
+
 （2）分享数据
 组员在执行数据分享操作时，通过WebSocket将背景/角色所对应的MD5值发送给被共享者；被接受者的程序自动接收，然后生成领取菜单。
 !https://github.com/LuciferStarSS/Scratch3.0_for_class/blob/main/wiki_resource/f6.png!
+
 （3）接收数据
 被分享者点击领取菜单后，程序从Web服务器获取与MD5对应的文件数据，通过接口，将单个背景/角色的数据直接插入到当前的作品中。
