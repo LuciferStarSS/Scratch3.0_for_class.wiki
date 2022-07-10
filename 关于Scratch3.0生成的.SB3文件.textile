@@ -1,4 +1,6 @@
-在浏览器中访问Scratch3.0编程平台，完成作品的编制后，可通过菜单“文件->保存到电脑”操作，将作品保存到本地磁盘。这个保存操作，实际是一个文件下载的过程。这个下载下来的扩展名为.SB3的文件，是一个ZIP压缩文件，里面实际包含了三类文件：
+在浏览器中访问Scratch3.0编程平台，完成作品的编制后，可通过菜单“文件->保存到电脑”操作，将作品保存到本地磁盘。
+
+这个保存操作，实际是一个文件下载的过程。这个下载下来的扩展名为.SB3的文件，是一个ZIP压缩文件，里面实际包含了三类文件：
 
 !https://github.com/LuciferStarSS/Scratch3.0_for_class/blob/main/wiki_resource/f1.png!
 
@@ -39,5 +41,5 @@ Scratch作品中所涉及的舞台和角色的脚本、造型和声音等数据�
 7.“sounds”里存放当前角色所使用的声音。
 所有已经被拖放到脚本区的积木，都会被保存在“blocks”里，每一个积木，都有一条单独的数据；有些积木自带参数，这些参数的配置信息，在被保存在该条数据的“inputs”里同时，会另外单独增加一条记录。如“积木与JSON数据的对应关系图”中所示，“换成‘背景1’背景”积木，其中的“背景1”，就单独列了一条“opcode”为“looks_backdrop”的记录来。
 
-!https://github.com/LuciferStarSS/Scratch3.0_for_class/blob/main/wiki_resource/f1.png!
+!https://github.com/LuciferStarSS/Scratch3.0_for_class/blob/main/wiki_resource/f4.png!
 
